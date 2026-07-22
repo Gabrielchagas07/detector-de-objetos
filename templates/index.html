@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detector Inteligente</title>
+</head>
+<body>
+
+    <h1>Detector de Objetos com YOLO</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="arquivo" required>
+        <button type="submit">Enviar</button>
+    </form>
+
+    {% if imagem_original %}
+        <h2>Imagem Original</h2>
+        <img src="{{ imagem_original }}" width="600">
+    {% endif %}
+
+    {% if imagem_resultado %}
+        <h2>Resultado da Detecção</h2>
+        <img src="{{ imagem_resultado }}" width="600">
+    {% endif %}
+
+    {% if video_resultado %}
+    <h2>Vídeo Processado</h2>
+
+    <video width="700" controls>
+        <source src="{{ video_resultado }}" type="video/mp4">
+        Seu navegador não suporta vídeo.
+    </video>
+{% endif %}
+
+</body>
+</html>
